@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TraceKey.App/TraceKey.App.csproj" />
+    <Project Path="src/TraceKey.Platform/TraceKey.Platform.csproj" />
+  </Folder>
+</Solution>

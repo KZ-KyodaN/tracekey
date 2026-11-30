@@ -1,0 +1,58 @@
+<UserControl x:Class="TraceKey.App.Views.ShortcutsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="24">
+        <StackPanel MaxWidth="760">
+            <TextBlock Text="Shortcuts &amp; Activation" FontSize="20" FontWeight="SemiBold"/>
+            <TextBlock Text="Configure how TraceKey activates gesture recording and emergency cancellation."
+                       Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12.5" Margin="0,3,0,18"/>
+
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock Text="Activation Mode" FontWeight="SemiBold" FontSize="13.5" Margin="0,0,0,12"/>
+
+                    <RadioButton x:Name="ModeKeyboardRadio" Content="Mode A — Keyboard Hold (Hold key to show overlay and swipe)"
+                                 Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"
+                                 Checked="ModeRadio_Checked"/>
+                    <RadioButton x:Name="ModeMouseRadio" Content="Mode B — Mouse / Pen Hold (Hold LMB or stylus directly over overlay)"
+                                 Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"
+                                 Checked="ModeRadio_Checked"/>
+                    <RadioButton x:Name="ModeHybridRadio" Content="Mode C — Hybrid (Both Keyboard Hold and Mouse/Pen Hold active)"
+                                 Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12"
+                                 Checked="ModeRadio_Checked"/>
+
+                    <CheckBox x:Name="ShowOnlyWhenActiveCheck"
+                              Content="Auto-hide overlay when not holding activation key (Keyboard Hold / Hybrid)"
+                              Foreground="{DynamicResource TextPrimaryBrush}"
+                              Checked="AnyCheck_Changed" Unchecked="AnyCheck_Changed"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock Text="Key Bindings" FontWeight="SemiBold" FontSize="13.5" Margin="0,0,0,12"/>
+
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="220"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Activation Key" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                        <ComboBox x:Name="ActivationKeyCombo" Grid.Column="1" Width="220" HorizontalAlignment="Left"
+                                  SelectionChanged="KeyCombo_SelectionChanged"/>
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="220"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Emergency Cancel Key" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                        <ComboBox x:Name="CancelKeyCombo" Grid.Column="1" Width="220" HorizontalAlignment="Left"
+                                  SelectionChanged="KeyCombo_SelectionChanged"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

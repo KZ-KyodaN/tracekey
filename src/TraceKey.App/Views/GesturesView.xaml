@@ -1,0 +1,58 @@
+<UserControl x:Class="TraceKey.App.Views.GesturesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="24">
+        <StackPanel MaxWidth="760">
+            <TextBlock Text="Gestures &amp; Recognition" FontSize="20" FontWeight="SemiBold"/>
+            <TextBlock Text="Tune trajectory filtering, recognition algorithms, and text post-processing."
+                       Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12.5" Margin="0,3,0,18"/>
+
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock Text="Recognition Engine" FontWeight="SemiBold" FontSize="13.5" Margin="0,0,0,12"/>
+
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="220"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Recognition Algorithm" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                        <ComboBox x:Name="AlgoCombo" Grid.Column="1" Width="260" HorizontalAlignment="Left" SelectionChanged="AlgoCombo_SelectionChanged">
+                            <ComboBoxItem Content="Composite (Geometric + Probabilistic + LM)"/>
+                            <ComboBoxItem Content="Nearest Key Path (Raw Sequence)"/>
+                            <ComboBoxItem Content="Geometric Gesture Matching (DTW)"/>
+                            <ComboBoxItem Content="Probabilistic Word Recognition"/>
+                        </ComboBox>
+                    </Grid>
+
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="220"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="55"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Jitter Filter Threshold" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                        <Slider x:Name="JitterSlider" Grid.Column="1" Minimum="1.0" Maximum="10.0" TickFrequency="0.5" IsSnapToTickEnabled="True"
+                                VerticalAlignment="Center" ValueChanged="JitterSlider_ValueChanged"/>
+                        <TextBlock x:Name="JitterText" Grid.Column="2" Text="2.5 px" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock Text="Text Output Behavior" FontWeight="SemiBold" FontSize="13.5" Margin="0,0,0,10"/>
+                    <CheckBox x:Name="AutoCorrectCheck" Content="Enable dictionary auto-correction (disable to output raw key sequence)"
+                              Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"
+                              Checked="Check_Changed" Unchecked="Check_Changed"/>
+                    <CheckBox x:Name="TrailingSpaceCheck" Content="Automatically append a space after each recognized word"
+                              Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"
+                              Checked="Check_Changed" Unchecked="Check_Changed"/>
+                    <CheckBox x:Name="CapitalizeCheck" Content="Capitalize first letter of recognized words"
+                              Foreground="{DynamicResource TextPrimaryBrush}"
+                              Checked="Check_Changed" Unchecked="Check_Changed"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
