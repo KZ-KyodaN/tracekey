@@ -31,6 +31,7 @@ Press `Esc` at any time during a gesture to cancel without typing anything.
 
 - Windows 10 or Windows 11 (x64)
 - .NET 8 SDK (for building from source) or .NET 8 Desktop Runtime
+<img width="1004" height="639" alt="изображение" src="https://github.com/user-attachments/assets/9babb943-fa38-48c1-9a7c-28d0ed8a596d" />q 
 
 ## Build and run
 
@@ -38,6 +39,7 @@ Press `Esc` at any time during a gesture to cancel without typing anything.
 dotnet build TraceKey.slnx --configuration Release
 dotnet test tests/TraceKey.Tests/TraceKey.Tests.csproj --configuration Release
 ```
+<img width="1093" height="396" alt="изображение" src="https://github.com/user-attachments/assets/62b7c02e-fca7-4e54-a85d-868ae724fdf1" />
 
 Run the compiled executable:
 
